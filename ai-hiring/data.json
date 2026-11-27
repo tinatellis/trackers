@@ -1,0 +1,350 @@
+{
+  "meta": {
+    "title": "Canada AI in Hiring Tracker",
+    "version": "1.0",
+    "reviewed": "2026-11-23",
+    "hook": "Do employers have to tell you when AI is involved in hiring?",
+    "intro": "A province-by-province tracker of the rules that apply when employers use AI or automated tools to recruit, across employment, privacy and public-sector law.",
+    "answer": "<b>Only in Ontario</b> does the job posting itself have to say so. In <b>Quebec</b>, you must be told when a decision about you was made entirely by automated processing, and you can ask for a human review. Everywhere else, AI hiring is governed mainly by general privacy and human rights law. Every entry links to the official source.",
+    "figs": [
+      {
+        "k": "posting",
+        "s": "yes",
+        "fmt": "{n} of 13",
+        "label": "require AI disclosure in job postings"
+      },
+      {
+        "k": "adm",
+        "s": "yes",
+        "fmt": "{n}",
+        "label": "give rights over fully automated decisions"
+      },
+      {
+        "k": "privacy",
+        "s": "yes",
+        "fmt": "{n}",
+        "label": "have private-sector privacy law covering applicant data",
+        "all": true
+      },
+      {
+        "k": "adm",
+        "s": "proposed",
+        "fmt": "{n}",
+        "label": "federal bill would add automated-decision rights",
+        "all": true
+      }
+    ],
+    "topics": [
+      {
+        "key": "posting",
+        "label": "AI disclosure in job postings",
+        "short": "AI in postings",
+        "q": "Must a job posting say whether AI screens, assesses or selects applicants?"
+      },
+      {
+        "key": "adm",
+        "label": "Rights over automated decisions",
+        "short": "Automated decisions",
+        "q": "Must you be told, and can you challenge it, when a decision about you is automated?"
+      },
+      {
+        "key": "privacy",
+        "label": "Privacy law covers applicant data",
+        "short": "Applicant privacy",
+        "q": "Does a private-sector privacy law protect job applicants' and employees' personal information?"
+      },
+      {
+        "key": "public",
+        "label": "Public-sector AI rules",
+        "short": "Public sector",
+        "q": "Are there AI or automated-decision rules for government employers?"
+      }
+    ],
+    "statuses": {
+      "yes": "In force",
+      "coming": "Passed, details pending",
+      "proposed": "Bill before legislature",
+      "no": "No specific rule found"
+    },
+    "statusOrder": [
+      "yes",
+      "coming",
+      "proposed",
+      "no"
+    ],
+    "statusHelp": {
+      "yes": "the rule applies today.",
+      "coming": "the law is passed but the AI-specific requirements still depend on regulations.",
+      "proposed": "a bill has been introduced but has not passed.",
+      "no": "no AI-specific or automated-decision rule found as of the review date. Human rights law still applies everywhere."
+    },
+    "scope": "The 10 provinces, 3 territories and federally regulated employers. It covers rules that bear on AI-assisted recruitment: AI disclosure in job postings, rights when a decision is automated, whether private-sector privacy law covers applicant and employee data, and AI rules for public-sector employers. In every jurisdiction, human rights law bans discrimination in hiring whatever tool is used; that is assumed rather than scored.",
+    "limits": "This tracks written law, not enforcement or employer practice. Privacy statutes are general laws that apply to AI hiring tools through how they handle personal information; they are not AI-specific. Thresholds and exemptions vary, so read the profile before relying on a cell. This is general information, not legal advice.",
+    "noneText": "No AI-specific or automated-decision rule found. Human rights law still bans discriminatory hiring, including by automated tools.",
+    "timelineIntro": "Dark marks are in force. The pink mark is a bill still before Parliament.",
+    "author": "Tina Tellis",
+    "linkedin": "https://www.linkedin.com/in/tinatellis/"
+  },
+  "jurisdictions": [
+    {
+      "code": "ON",
+      "name": "Ontario",
+      "law": "Employment Standards Act, 2000, s. 8.4 and O. Reg. 476/24; Enhancing Digital Security and Trust Act, 2024",
+      "who": "Job posting rule: employers with 25 or more employees. EDSTA: designated public sector entities.",
+      "enforcement": "ESA compliance orders, notices of contravention and prosecution.",
+      "extraLabel": "What the posting rule asks for",
+      "extra": "A general statement that AI is used to screen, assess or select applicants is enough; naming the tool is not required. AI is defined broadly: a machine-based system that infers from inputs to produce predictions, recommendations or decisions. It also applies when a third party uses AI on the employer's behalf.",
+      "topics": {
+        "posting": {
+          "s": "yes",
+          "since": "2026-01-01",
+          "t": "Publicly advertised postings must disclose whether AI is used to screen, assess or select applicants.",
+          "src": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job"
+        },
+        "adm": {
+          "s": "no",
+          "t": "No right to notice or review of automated hiring decisions beyond the posting disclosure.",
+          "src": "https://www.ontario.ca/document/your-guide-employment-standards-act-0/requirements-related-publicly-advertised-job"
+        },
+        "privacy": {
+          "s": "no",
+          "t": "Ontario has no general private-sector privacy law; its provincial privacy laws cover health information and the public sector.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        },
+        "public": {
+          "s": "coming",
+          "since": "2025-01-29",
+          "t": "EDSTA (in force Jan 29, 2025) lets the province set AI accountability and disclosure rules for public sector entities by regulation. No AI regulation has been made yet.",
+          "src": "https://www.ontario.ca/laws/statute/24e24"
+        }
+      }
+    },
+    {
+      "code": "QC",
+      "name": "Quebec",
+      "law": "Act respecting the protection of personal information in the private sector (CQLR c. P-39.1), s. 12.1; Access Act (CQLR c. A-2.1), s. 65.2",
+      "who": "Any enterprise handling personal information of people in Quebec, including applicants and employees; public bodies under the Access Act.",
+      "enforcement": "Commission d'accès à l'information, which can impose monetary administrative penalties.",
+      "topics": {
+        "posting": {
+          "s": "no",
+          "t": "No requirement to mention AI in job postings.",
+          "src": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+        },
+        "adm": {
+          "s": "yes",
+          "since": "2023-09-22",
+          "t": "If a decision is based exclusively on automated processing, the person must be told no later than when they learn the decision, can ask what information and main factors were used, and can submit observations for review by a person.",
+          "src": "https://www.legisquebec.gouv.qc.ca/en/document/cs/p-39.1"
+        },
+        "privacy": {
+          "s": "yes",
+          "t": "Quebec's private-sector privacy law covers personal information, including applicants' and employees'.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        },
+        "public": {
+          "s": "yes",
+          "since": "2023-09-22",
+          "t": "Public bodies have the same duty to inform people of decisions based exclusively on automated processing.",
+          "src": "https://www.legisquebec.gouv.qc.ca/en/document/cs/a-2.1"
+        }
+      }
+    },
+    {
+      "code": "AB",
+      "name": "Alberta",
+      "law": "Personal Information Protection Act; Protection of Privacy Act (in force June 11, 2025)",
+      "who": "Private-sector organizations (PIPA); about 1,200 public bodies (POPA).",
+      "enforcement": "Office of the Information and Privacy Commissioner of Alberta.",
+      "topics": {
+        "posting": {
+          "s": "no",
+          "t": "No requirement to mention AI in job postings.",
+          "src": "https://www.alberta.ca/protection-of-privacy-act"
+        },
+        "adm": {
+          "s": "no",
+          "t": "No general right to review of automated decisions for private-sector applicants.",
+          "src": "https://www.alberta.ca/protection-of-privacy-act"
+        },
+        "privacy": {
+          "s": "yes",
+          "t": "Alberta's private-sector privacy law (PIPA) is recognized as substantially similar to PIPEDA.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        },
+        "public": {
+          "s": "yes",
+          "since": "2025-06-11",
+          "t": "Public bodies must tell people when they collect personal information if they intend to use it in an automated system to generate content or make decisions, recommendations or predictions.",
+          "src": "https://www.alberta.ca/collection-of-personal-information"
+        }
+      }
+    },
+    {
+      "code": "BC",
+      "name": "British Columbia",
+      "law": "Personal Information Protection Act",
+      "who": "Private-sector organizations.",
+      "enforcement": "Office of the Information and Privacy Commissioner for BC.",
+      "topics": {
+        "privacy": {
+          "s": "yes",
+          "t": "BC's private-sector privacy law (PIPA) is recognized as substantially similar to PIPEDA.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        }
+      },
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "SK",
+      "name": "Saskatchewan",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "MB",
+      "name": "Manitoba",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "NB",
+      "name": "New Brunswick",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "NS",
+      "name": "Nova Scotia",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "PE",
+      "name": "Prince Edward Island",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "NL",
+      "name": "Newfoundland and Labrador",
+      "law": "No AI-specific hiring rule.",
+      "who": "n/a",
+      "enforcement": "n/a",
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "YT",
+      "name": "Yukon",
+      "law": "PIPEDA applies to private-sector organizations in the territories.",
+      "who": "Private-sector organizations in Yukon.",
+      "enforcement": "Office of the Privacy Commissioner of Canada.",
+      "topics": {
+        "privacy": {
+          "s": "yes",
+          "t": "Organizations in the territories are treated as federally regulated, so PIPEDA covers their employees' personal information.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        }
+      },
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "NT",
+      "name": "Northwest Territories",
+      "law": "PIPEDA applies to private-sector organizations in the territories.",
+      "who": "Private-sector organizations in the NWT.",
+      "enforcement": "Office of the Privacy Commissioner of Canada.",
+      "topics": {
+        "privacy": {
+          "s": "yes",
+          "t": "Organizations in the territories are treated as federally regulated, so PIPEDA covers their employees' personal information.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        }
+      },
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "NU",
+      "name": "Nunavut",
+      "law": "PIPEDA applies to private-sector organizations in the territories.",
+      "who": "Private-sector organizations in Nunavut.",
+      "enforcement": "Office of the Privacy Commissioner of Canada.",
+      "topics": {
+        "privacy": {
+          "s": "yes",
+          "t": "Organizations in the territories are treated as federally regulated, so PIPEDA covers their employees' personal information.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        }
+      },
+      "none": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+    },
+    {
+      "code": "FED",
+      "name": "Federal (federally regulated employers)",
+      "law": "PIPEDA; Treasury Board Directive on Automated Decision-Making; Bill C-36 (proposed)",
+      "who": "Banks, airlines, rail, telecom and other federally regulated employers (PIPEDA); federal institutions (the Directive).",
+      "enforcement": "Office of the Privacy Commissioner of Canada; Treasury Board.",
+      "pending": "Bill C-36, the Protecting Privacy and Consumer Data Act, was introduced June 15, 2026 and is at second reading. It would require a public account of automated decision systems with significant effects and an explanation on request.",
+      "topics": {
+        "posting": {
+          "s": "no",
+          "t": "No federal requirement to mention AI in job postings.",
+          "src": "https://www.parl.ca/legisinfo/en/bill/45-1/C-36"
+        },
+        "adm": {
+          "s": "proposed",
+          "t": "Bill C-36 would add notice and explanation duties for automated decision systems with significant effects. Not yet law.",
+          "src": "https://www.parl.ca/legisinfo/en/bill/45-1/C-36"
+        },
+        "privacy": {
+          "s": "yes",
+          "t": "PIPEDA covers the employee personal information of federally regulated employers.",
+          "src": "https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/pipeda_brief/"
+        },
+        "public": {
+          "s": "yes",
+          "t": "The Treasury Board Directive on Automated Decision-Making covers federal institutions' automated decisions, including internal services such as hiring.",
+          "src": "https://www.canada.ca/en/government/system/digital-government/policies-standards/policy-service-digital-announcements/amendments-directive-automated-decision-making.html"
+        }
+      }
+    }
+  ],
+  "timeline": [
+    {
+      "d": "2023-09-22",
+      "j": "QC",
+      "e": "Quebec: notice and human review for decisions made exclusively by automated processing"
+    },
+    {
+      "d": "2025-01-29",
+      "j": "ON",
+      "e": "Ontario's EDSTA in force; AI rules for public sector entities to follow by regulation"
+    },
+    {
+      "d": "2025-06-11",
+      "j": "AB",
+      "e": "Alberta public bodies must disclose planned use of automated systems"
+    },
+    {
+      "d": "2026-01-01",
+      "j": "ON",
+      "e": "Ontario job postings must disclose AI screening (25+ employees)"
+    },
+    {
+      "d": "2026-06-15",
+      "j": "FED",
+      "e": "Bill C-36 introduced: automated-decision transparency for the private sector (not yet law)",
+      "future": true
+    }
+  ]
+}

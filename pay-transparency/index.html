@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canada Pay Transparency Tracker</title>
+<meta name="description" content="What do employers have to disclose about pay in each province? A province-by-province tracker of pay transparency laws in Canada, with official sources.">
+<meta property="og:title" content="Canada Pay Transparency Tracker">
+<meta property="og:description" content="Pay in job postings, pay history bans, pay discussion protections and reporting rules across all 13 provinces and territories plus federal, with official sources.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a reference tool for HR, recruiters and job seekers, graphics-desk calm
+   IDEA a public register of rules: one tile per jurisdiction, stamped with its status
+   PICTURE tile map of Canada coloured by the chosen rule, with the profile card beside it
+   COLOUR ice #dff1f7 ground, ink #06222e for in force, hot pink #ff2e7e for passed-not-yet, white for none
+   TYPE Space Grotesk 700 for titles and figures, Inter for text
+   LAYOUT top: question as title + answer + four figures; then topic chips, map left, profile right; timeline; matrix; methods */
+:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--paper:light-dark(#ffffff,#0b2f3d);--ink:light-dark(#06222e,#e7f4f8);--muted:light-dark(#3d5964,#9fbcc6);--line:light-dark(#b9d7e1,#1f4a59);--yes:light-dark(#06222e,#e7f4f8);--yesInk:light-dark(#ffffff,#06222e);--pink:#ff2e7e;--no:light-dark(#ffffff,#0e3a4a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(32px,5vw,52px);line-height:1.05;text-wrap:balance;max-width:18ch}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin-bottom:8px}
+h3{font-size:20px;line-height:1.2}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-inline:max(5vw,16px)}
+.paper{background:var(--paper)}
+nav{display:flex;flex-wrap:wrap;gap:6px 22px;align-items:center;padding:14px max(5vw,16px);border-bottom:1px solid var(--line);font-size:15px}
+nav b{font-family:"Space Grotesk",sans-serif;margin-right:auto}
+nav a{text-decoration:none;padding:6px 0}
+nav a:hover{text-decoration:underline}
+.lede{font-size:18px;max-width:62ch;margin:14px 0 0}
+.byline{font-size:14px;color:var(--muted);margin-top:14px}
+.btnrow{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;font-weight:600;text-decoration:none;border:2px solid var(--ink)}
+.btn.solid{background:var(--ink);color:var(--bg)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:0;margin-top:28px;border-top:2px solid var(--ink)}
+.figs div{padding:14px 16px 6px 0}
+.figs b{display:block;font-family:"Space Grotesk",sans-serif;font-size:clamp(34px,4vw,48px);line-height:1}
+.figs span{font-size:14px;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,a:focus-visible,.tile:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.q{font-size:17px;font-weight:600;margin:0 0 12px}
+.explore{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px;align-items:start}
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.tile{aspect-ratio:1;border-radius:8px;border:2px solid var(--ink);display:flex;flex-direction:column;justify-content:space-between;padding:8px;cursor:pointer;font:inherit;text-align:left;color:var(--ink);background:var(--no);transition:transform .15s}
+.tile b{font-family:"Space Grotesk",sans-serif;font-size:clamp(16px,2.2vw,24px);line-height:1}
+.tile small{font-size:12px;line-height:1.2}
+.tile.yes{background:var(--yes);color:var(--yesInk)}
+.tile.coming{background:var(--pink);border-color:var(--pink);color:#fff}
+.tile.proposed{background:var(--no);border:2px dashed var(--pink)}
+.tile.sel{box-shadow:0 0 0 4px var(--bg),0 0 0 7px var(--pink)}
+.tile.fed{aspect-ratio:auto;min-height:64px;grid-column:span 2}
+.gap{visibility:hidden}
+.legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:3px;border:2px solid var(--ink);vertical-align:-2px;margin-right:6px}
+.legend .yes{background:var(--yes)}.legend .coming{background:var(--pink);border-color:var(--pink)}.legend .no{background:var(--no)}.legend .proposed{background:var(--no);border:2px dashed var(--pink)}
+.card{background:var(--paper);border-radius:10px;padding:20px;border:1px solid var(--line)}
+@media(min-width:900px){.card{position:sticky;top:16px}}
+.card .law{font-size:14px;color:var(--muted);margin:4px 0 12px}
+.card dl{margin:0}
+.card dt{font-weight:600;margin-top:12px;display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.card dd{margin:4px 0 0;font-size:15px}
+.card dd a{font-size:13px;color:var(--muted)}
+.pill{font-size:12px;font-weight:600;padding:2px 9px;border-radius:10px;white-space:nowrap;border:1.5px solid var(--ink)}
+.pill.yes{background:var(--yes);color:var(--yesInk)}.pill.coming{background:var(--pink);border-color:var(--pink);color:#fff}.pill.proposed{border:1.5px dashed var(--pink)}
+.note{font-size:14px;margin-top:14px;padding:10px 12px;border-left:4px solid var(--pink);background:var(--bg)}
+.tl{position:relative;margin-top:20px}
+.tl ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:0}
+.tl li{border-top:4px solid var(--ink);padding:10px 16px 14px 0;position:relative}
+.tl li.future{border-top-color:var(--pink)}
+.tl li::before{content:"";position:absolute;top:-10px;left:0;width:14px;height:14px;border-radius:50%;background:var(--bg);border:4px solid var(--ink)}
+.tl li.future::before{border-color:var(--pink)}
+.tl time{font-family:"Space Grotesk",sans-serif;font-weight:700;font-size:18px;display:block;white-space:nowrap}
+.tl span{font-size:15px}
+.tl em{font-style:normal;font-size:13px;color:var(--muted);display:block}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;background:var(--paper);font-size:15px}
+th{text-align:left;padding:10px;border-bottom:2px solid var(--ink);font-size:14px;white-space:nowrap}
+th button{font:inherit;font-weight:600;background:none;border:0;color:inherit;cursor:pointer;padding:6px 0;min-height:36px}
+td{padding:9px 10px;border-bottom:1px solid var(--line)}
+td:first-child a{font-weight:600}
+td .pill{display:inline-block}
+.methods{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:24px 40px}
+.methods p{margin:6px 0 0;font-size:15px}
+.cite{font-size:14px;background:var(--bg);padding:12px;border-radius:6px;overflow-wrap:anywhere}
+footer{font-size:14px;color:var(--muted)}
+.loading{grid-column:1/-1;padding:40px;text-align:center;color:var(--muted)}
+@media(max-width:899px){.explore{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){
+.map{gap:5px}.tile{padding:5px;border-radius:6px}.tile small{display:none}
+table{font-size:13px}th,td{padding:6px 4px}
+.lede{font-size:17px}
+}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Site">
+ <b id="navtitle">Canada Pay Transparency Tracker</b>
+ <a href="#explore">Map</a><a href="#compare">Compare</a><a href="#timeline">Timeline</a><a href="#methods">Methods</a>
+</nav>
+
+<header class="band">
+ <div class="wrap">
+  <h1 id="hook">What do employers have to disclose about pay in each province?</h1>
+  <p class="lede" id="answer">Loading the tracker…</p>
+  <div class="btnrow"><a class="btn solid" href="#explore">Explore the map</a><a class="btn" href="data.csv">Download the data (CSV)</a></div>
+  <p class="byline" id="byline"></p>
+  <div class="figs" id="figs" aria-live="polite"></div>
+ </div>
+</header>
+
+<section class="band paper" id="explore">
+ <div class="wrap">
+  <h2>Explore the map</h2>
+  <div class="chips" id="chips" role="group" aria-label="Choose a rule"></div>
+  <div class="explore">
+   <div>
+    <p class="q" id="question"></p>
+    <div class="map" id="map"><div class="loading">Loading the tracker…</div></div>
+    <div class="legend" id="legend"></div>
+   </div>
+   <aside class="card" id="card" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="timeline">
+ <div class="wrap">
+  <h2>How we got here, and what's next</h2>
+  <p id="tlintro"></p>
+  <div class="tl"><ol id="tl"></ol></div>
+ </div>
+</section>
+
+<section class="band paper" id="compare">
+ <div class="wrap">
+  <h2>Compare jurisdictions</h2>
+  <p>Click a column to sort. Click a name to open its profile.</p>
+  <div class="scroll"><table id="matrix"></table></div>
+ </div>
+</section>
+
+<section class="band" id="methods">
+ <div class="wrap">
+  <h2>How the tracker is built</h2>
+  <div class="methods">
+   <div><h3>Scope</h3><p id="scope"></p></div>
+   <div><h3>Sources</h3><p>Every entry links to a government or legislature source: a statute, regulation, bill or official guidance page. Law firm and HR summaries were used only to find those sources.</p></div>
+   <div><h3>Statuses</h3><p id="statuses"></p></div>
+   <div><h3>Limitations</h3><p id="limits"></p></div>
+   <div><h3>Corrections</h3><p id="corrections">Spot an error or a new law? Please send the details with a link to the official source.</p></div>
+   <div><h3>Version and citation</h3><p id="version"></p><p class="cite" id="cite"></p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band">
+ <div class="wrap" id="foot">Built with Claude. Data in <a href="data.json">JSON</a> and <a href="data.csv">CSV</a>.</div>
+</footer>
+
+<script>
+{
+const LAYOUT=[["YT",0,0],["NT",1,0],["NU",2,0],["BC",0,1],["AB",1,1],["SK",2,1],["MB",3,1],["ON",4,1],["QC",5,1],["NL",6,1],["NB",5,2],["PE",6,2],["NS",6,3]];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safe=u=>/^https:\/\//.test(u||"")?u:"#";
+const fmtDate=d=>{if(!d)return"";if(/^\d{4}$/.test(d))return d;const x=new Date(d+"T12:00:00");return x.toLocaleDateString("en-CA",{year:"numeric",month:"short",day:"numeric"})};
+const rank={yes:0,coming:1,proposed:2,no:3};
+let D,topic="postings",sel="ON",sortKey=null,sortDir=1;
+
+const cell=(j,k)=>(j.topics&&j.topics[k])||{s:"no",t:D.meta.noneText,src:j.none};
+const byCode=c=>D.jurisdictions.find(j=>j.code===c);
+
+function figs(){
+ const m=D.meta,prov=D.jurisdictions.filter(j=>j.code!=="FED");
+ const count=f=>(f.all?D.jurisdictions:prov).filter(j=>f.k==="*"?m.topics.some(t=>cell(j,t.key).s===f.s):cell(j,f.k).s===f.s).length;
+ document.getElementById("figs").innerHTML=m.figs.map(f=>`<div><b>${esc(f.fmt.replace("{n}",count(f)))}</b><span>${esc(f.label)}</span></div>`).join("");
+ document.getElementById("answer").innerHTML=m.answer;
+}
+
+function chips(){
+ const el=document.getElementById("chips");
+ el.innerHTML=D.meta.topics.map(t=>`<button class="chip" type="button" data-k="${t.key}" aria-pressed="${t.key===topic}">${esc(t.label)}</button>`).join("");
+ el.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;topic=b.dataset.k;for(const c of el.children)c.setAttribute("aria-pressed",c===b);map();card()};
+}
+
+function map(){
+ const t=D.meta.topics.find(x=>x.key===topic);
+ document.getElementById("question").textContent=t.q;
+ const grid=Array.from({length:4},()=>Array(7).fill(null));
+ for(const [c,x,y] of LAYOUT)grid[y][x]=c;
+ let h="";
+ for(const row of grid)for(const c of row){
+  if(!c){h+=`<div class="gap"></div>`;continue}
+  const j=byCode(c),s=cell(j,topic).s;
+  h+=`<button type="button" class="tile ${s}${c===sel?" sel":""}" data-c="${c}" aria-label="${esc(j.name)}: ${esc(D.meta.statuses[s])}"><b>${c}</b><small>${esc(D.meta.statuses[s].replace(" found",""))}</small></button>`;
+ }
+ const f=byCode("FED"),fs=cell(f,topic).s;
+ h+=`<button type="button" class="tile fed ${fs}${sel==="FED"?" sel":""}" data-c="FED" aria-label="Federal: ${esc(D.meta.statuses[fs])}"><b>Federal</b><small>${esc(D.meta.statuses[fs].replace(" found",""))}</small></button>`;
+ const m=document.getElementById("map");m.innerHTML=h;
+ m.onclick=e=>{const b=e.target.closest(".tile");if(!b)return;open(b.dataset.c,false);if(innerWidth<900)document.getElementById("card").scrollIntoView({block:"start"})};
+}
+
+function card(){
+ const j=byCode(sel);
+ const rows=D.meta.topics.map(t=>{const c=cell(j,t.key);return `<dt><span>${esc(t.label)}</span><span class="pill ${c.s}">${esc(D.meta.statuses[c.s])}</span></dt><dd>${esc(c.t)}${c.since?` <span class="byline">Since ${esc(fmtDate(c.since))}.</span>`:""}<br><a href="${esc(safe(c.src))}">Official source</a></dd>`}).join("");
+ document.getElementById("card").innerHTML=`<h3>${esc(j.name)}</h3><p class="law">${esc(j.law)}</p>`+
+  (j.who&&j.who!=="n/a"?`<p style="margin:0;font-size:15px"><b>Who it covers:</b> ${esc(j.who)}</p>`:"")+
+  `<dl>${rows}</dl>`+
+  (j.extra?`<p class="note"><b>${esc(j.extraLabel||"Also")}:</b> ${esc(j.extra)}</p>`:"")+
+  (j.pending?`<p class="note"><b>Pending:</b> ${esc(j.pending)}</p>`:"")+
+  (j.enforcement&&j.enforcement!=="n/a"?`<p style="font-size:14px;margin:14px 0 0"><b>Enforcement:</b> ${esc(j.enforcement)}</p>`:"");
+}
+
+function open(c,scroll){
+ sel=c;map();card();
+ try{history.replaceState(null,"","#"+c.toLowerCase())}catch(_){}
+ if(scroll)document.getElementById("explore").scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+}
+
+function timeline(){
+ const today=new Date(D.meta.reviewed+"T12:00:00");
+ document.getElementById("tl").innerHTML=D.timeline.map(e=>{
+  const fut=e.future||(/^\d{4}-/.test(e.d)&&new Date(e.d+"T12:00:00")>today);
+  return `<li class="${fut?"future":""}"><time>${esc(fmtDate(e.d))}</time><em>${esc(byCode(e.j).name)}</em><span>${esc(e.e)}</span></li>`}).join("");
+}
+
+function matrix(){
+ const T=D.meta.topics;
+ let rows=D.jurisdictions.slice();
+ if(sortKey)rows.sort((a,b)=>(rank[cell(a,sortKey).s]-rank[cell(b,sortKey).s])*sortDir||a.name.localeCompare(b.name));
+ const head=`<thead><tr><th><button type="button" data-k="">Jurisdiction</button></th>${T.map(t=>`<th aria-sort="${sortKey===t.key?(sortDir>0?"descending":"ascending"):"none"}"><button type="button" data-k="${t.key}">${esc(t.short)}${sortKey===t.key?(sortDir>0?" ↓":" ↑"):""}</button></th>`).join("")}</tr></thead>`;
+ const lab={yes:"Yes",coming:"Passed",proposed:"Bill",no:"No"};
+ const body=rows.map(j=>`<tr><td><a href="#${j.code.toLowerCase()}" data-c="${j.code}">${esc(j.name)}</a></td>${T.map(t=>{const s=cell(j,t.key).s;return `<td><span class="pill ${s}">${lab[s]}</span></td>`}).join("")}</tr>`).join("");
+ const tb=document.getElementById("matrix");tb.innerHTML=head+`<tbody>${body}</tbody>`;
+ tb.onclick=e=>{
+  const b=e.target.closest("th button");if(b){const k=b.dataset.k||null;if(k===sortKey)sortDir*=-1;else{sortKey=k;sortDir=1}matrix();return}
+  const a=e.target.closest("a[data-c]");if(a){e.preventDefault();open(a.dataset.c,true)}
+ };
+}
+
+function meta(){
+ const m=D.meta,rev=fmtDate(m.reviewed);
+ document.title=m.title;document.getElementById("navtitle").textContent=m.title;document.getElementById("hook").textContent=m.hook;
+ document.getElementById("scope").textContent=m.scope;document.getElementById("limits").textContent=m.limits;document.getElementById("tlintro").textContent=m.timelineIntro;
+ const order=m.statusOrder;
+ document.getElementById("legend").innerHTML=order.map(k=>`<span><i class="${k}"></i>${esc(m.statuses[k])}</span>`).join("");
+ document.getElementById("statuses").innerHTML=order.map(k=>`<b>${esc(m.statuses[k])}</b>: ${esc((m.statusHelp||{})[k]||"")}`).join(" ");
+ const who=m.author?`${esc(m.author)}`:"";
+ document.getElementById("byline").innerHTML=`${who?`By ${m.linkedin?`<a href="${esc(safe(m.linkedin))}">${who}</a>`:who} · `:""}Last reviewed ${esc(rev)} · Version ${esc(m.version)}`;
+ document.getElementById("version").textContent=`Version ${m.version}, last reviewed ${rev}. Laws change; check the official source before acting.`;
+ document.getElementById("cite").textContent=`${m.author?m.author+". ":""}(${m.reviewed.slice(0,4)}). ${m.title} (Version ${m.version}). Retrieved from ${location.href.split("#")[0]}`;
+ if(!m.email&&m.linkedin)document.getElementById("corrections").innerHTML=`Spot an error or a new law? <a href="${esc(safe(m.linkedin))}">Message me on LinkedIn</a> with a link to the official source and I'll update the tracker.`;
+ if(m.email)document.getElementById("corrections").innerHTML=`Spot an error or a new law? Email <a href="mailto:${esc(m.email)}">${esc(m.email)}</a> with a link to the official source and I'll update the tracker.`;
+}
+
+function fromHash(){const c=location.hash.slice(1).toUpperCase();if(c&&byCode(c))open(c,true)}
+
+fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+ D=d;topic=d.meta.topics[0].key;meta();figs();chips();map();card();timeline();matrix();
+ const c=location.hash.slice(1).toUpperCase();if(c&&byCode(c)){sel=c;map();card();document.getElementById("explore").scrollIntoView()}
+ addEventListener("hashchange",fromHash);
+}).catch(err=>{console.error(err);document.getElementById("map").innerHTML=`<div class="loading">Couldn't load the data. Refresh the page to try again.</div>`});
+}
+</script>
+</body>
+</html>
