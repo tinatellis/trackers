@@ -3,37 +3,266 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Canadian Workplace Law Trackers</title>
-<meta name="description" content="Province-by-province trackers of Canadian workplace rules on pay transparency and AI in hiring, with official sources.">
+<title>AI Learning Deal Check</title>
+<meta name="description" content="Are Black Friday 2026 deals on AI courses better than earlier this year? Eight platforms checked against their own 2026 price history, plus AI tools.">
+<meta property="og:title" content="Black Friday AI Learning Deal Check">
+<meta property="og:description" content="Eight AI learning platforms checked against their own 2026 prices, with price-history strips, plus which AI tools actually have a Black Friday deal.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tinatellis.github.io/trackers/ai-learning-deals/">
+<meta property="og:image" content="https://tinatellis.github.io/trackers/ai-learning-deals/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="627">
+<meta property="og:image:alt" content="Scoreboard: 5 AI learning deals better than earlier in 2026, 1 the same, 2 cheaper earlier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Tina Tellis">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#dff1f7,#06222e);--paper:light-dark(#fff,#0b2f3d);--ink:light-dark(#06222e,#e7f4f8);--muted:light-dark(#3d5964,#9fbcc6);--pink:#ff2e7e}
+/* VOICE work: a sharp, sourced consumer check; calm tables, one bold picture
+   IDEA price tags on a shelf: each platform wears a tag (better / same / cheaper earlier) and shows its 2026 price trail
+   PICTURE hero scoreboard of tag-shaped tokens; per-card 2026 price strip with the Black Friday dot
+   COLOUR white ground, ink, signal pink for "cheaper earlier", warm grey for "same", soft stone panels
+   TYPE Space Grotesk 700 for titles, numbers and tags; Inter for text
+   LAYOUT hero (title + lede left, scoreboard right) / goal chips / grouped two-column cards / my picks / tools table / method */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1317);--soft:light-dark(#f5f4f1,#181d22);--ink:light-dark(#121518,#eef1f3);--muted:light-dark(#5d6670,#9aa6b0);--line:light-dark(#e4e2dd,#28313a);--pink:#e8336f;--grey:light-dark(#8f8a80,#7d7870);--good:light-dark(#121518,#eef1f3);--goodTxt:light-dark(#ffffff,#121518)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif}
-.wrap{max-width:1040px;margin:0 auto;padding:clamp(32px,6vw,72px) max(5vw,16px)}
-h1,h2{font-family:"Space Grotesk",sans-serif;letter-spacing:-.02em;margin:0}
-h1{font-size:clamp(32px,5vw,52px);line-height:1.05;max-width:16ch}
-p.lede{font-size:18px;max-width:60ch;margin:14px 0 32px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(18em,1fr));gap:20px}
-a.card{display:block;background:var(--paper);border:2px solid var(--ink);border-radius:12px;padding:22px;text-decoration:none;color:inherit}
-a.card:hover,a.card:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
-a.card h2{font-size:26px;line-height:1.1}
-a.card p{margin:10px 0 0}
-a.card span{display:inline-block;margin-top:14px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
-footer{margin-top:40px;font-size:14px;color:var(--muted)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-underline-offset:3px}
+h1,h2,h3{font-family:"Space Grotesk",system-ui,sans-serif;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(34px,5vw,54px);line-height:1.04;text-wrap:balance}
+h2{font-size:clamp(24px,3vw,30px);line-height:1.15}
+h3{font-size:20px;line-height:1.2}
+.wrap{max-width:1160px;margin:0 auto;padding-inline:max(5vw,16px)}
+.band{padding-block:clamp(30px,4.5vw,56px)}
+.rule{border-top:1px solid var(--line)}
+.site{font-size:14px;color:var(--muted);padding-block:14px;border-bottom:1px solid var(--line)}
+.site .wrap{display:flex;justify-content:space-between;align-items:center;gap:8px 16px;flex-wrap:wrap}
+.jump{display:flex;gap:4px 16px;flex-wrap:wrap}
+.jump a{color:var(--ink);font-weight:500;text-decoration:none;padding:6px 0}
+.jump a:hover{text-decoration:underline}
+html{scroll-padding-top:12px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:40px;align-items:center}
+.lede{font-size:18px;max-width:60ch;margin:16px 0 0}
+.meta{font-size:14px;color:var(--muted);margin-top:14px}
+.board{background:var(--soft);border-radius:16px;padding:20px}
+.board .row{display:grid;grid-template-columns:7.6em minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.board .row:first-child{border-top:0;padding-top:0}
+.board .lab b{display:block;font:700 40px/1 "Space Grotesk",sans-serif}
+.board .lab span{font-size:13px;color:var(--muted)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{--c:var(--good);--t:var(--goodTxt);display:inline-flex;align-items:center;gap:6px;font:600 13px/1 Inter,sans-serif;color:var(--t);background:var(--c);padding:7px 12px 7px 16px;clip-path:polygon(9px 0,100% 0,100% 100%,9px 100%,0 50%);border:0;cursor:pointer;white-space:nowrap}
+.tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--bg);opacity:.9}
+.tag.same{--c:var(--grey);--t:#fff}.tag.worse{--c:var(--pink);--t:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
+.chip{font:inherit;font-size:15px;min-height:44px;padding:0 16px;border-radius:22px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.65;margin-left:4px}
+button:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.group{margin-top:30px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.ghead p{margin:0;font-size:14px;color:var(--muted)}
+.ghead p a{color:var(--ink)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:16px;margin-top:16px}
+.card{border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:12px;background:var(--bg);scroll-margin-top:20px}
+.card.hl{box-shadow:0 0 0 3px var(--pink)}
+.ctop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 12px;align-items:flex-start}
+.who{display:flex;gap:10px;align-items:center}
+.who h3{font-size:19px}
+.who .sub{display:block;font-size:13px;color:var(--muted)}
+.mono{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Space Grotesk",sans-serif;color:#fff;flex:none}
+.price{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 12px}
+.price b{font:700 28px/1.1 "Space Grotesk",sans-serif}
+.price span{font-size:14px;color:var(--muted)}
+.strip{position:relative;height:92px;background:var(--soft);border-radius:10px}
+.strip svg{position:absolute;inset:0;width:100%;height:100%}
+.strip text{font-family:Inter,sans-serif;font-size:11px;fill:var(--muted)}
+.facts{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:14px;margin:0}
+.facts dt{color:var(--muted)}
+.facts dd{margin:0}
+.tip{font-size:15px;margin:0}
+.src{font-size:13px;color:var(--muted)}
+.picks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:12px;margin-top:16px}
+.pick{background:var(--soft);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:6px}
+.pick .who{font-weight:600}
+.pick .cost{font-size:14px;font-weight:600}
+.pick p{margin:0;font-size:15px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+th{text-align:left;font-size:13px;font-weight:600;color:var(--muted);padding:8px 10px;border-bottom:2px solid var(--ink)}
+td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr.tg td{background:var(--soft);font-weight:600;font-size:14px;padding:8px 10px}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:10px;white-space:nowrap}
+.p-free{background:var(--ink);color:var(--bg)}.p-sale{background:#f3c64b;color:#121518}.p-no{background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.p-watch{background:#f3c64b;color:#121518}
+.method{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,13em),1fr));gap:18px 36px;margin-top:12px}
+.method h3{font:600 16px/1.3 Inter,sans-serif}
+.method p{font-size:15px;margin:6px 0 0}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.lede{font-size:17px}.board .row{grid-template-columns:minmax(0,1fr)}.board .lab{display:flex;align-items:baseline;gap:8px}.board .lab b{font-size:30px}
+ thead{display:none}#toolrows tr{display:grid;gap:4px;padding:12px 0;border-bottom:1px solid var(--line)}#toolrows td{border:0;padding:0}#toolrows tr.tg{padding:0;border:0}#toolrows tr.tg td{padding:8px 10px}}
 </style>
 </head>
 <body>
-<main class="wrap">
- <h1>Canadian workplace law trackers</h1>
- <p class="lede">Clear, sourced answers to the questions job seekers, recruiters and HR leaders ask about the rules across Canada's 13 provinces and territories.</p>
- <div class="grid">
-  <a class="card" href="pay-transparency/"><h2>Pay Transparency Tracker</h2><p>What do employers have to disclose about pay in each province? Salary ranges in postings, pay history bans, pay reporting.</p><span>Open the tracker</span></a>
-  <a class="card" href="ai-hiring/"><h2>AI in Hiring Tracker</h2><p>Do employers have to tell you when AI is involved in hiring? Posting disclosures, automated-decision rights, privacy coverage.</p><span>Open the tracker</span></a>
-  <a class="card" href="ai-learning-deals/"><h2>AI Learning Deal Check</h2><p>Are Black Friday deals on AI courses better than earlier this year? Six platforms checked against their own 2026 prices.</p><span>Open the check</span></a>
+<div class="site"><div class="wrap"><span>AI Learning Deal Check · Black Friday 2026</span><nav class="jump" aria-label="On this page"><a href="#deals">Courses</a><a href="#used">My picks</a><a href="#tools">AI tools</a><a href="#method">Method</a></nav><span id="by"></span></div></div>
+
+<header class="band">
+ <div class="wrap hero">
+  <div>
+   <h1>Are Black Friday deals on AI courses better than earlier this year?</h1>
+   <p class="lede">I checked eight popular platforms for learning AI against <b>their own prices earlier in 2026</b>, not the crossed-out list price. Most beat them. Two don't: Coursera is $40 more than it charged in January and June, and Udacity offered a deeper discount in May.</p>
+   <p class="meta">Also checked: <a href="#tools">16 AI tools, from ChatGPT and Cursor to Grammarly and Hostinger</a>.</p>
+   <p class="meta" id="byline">Last checked Nov 27, 2026 · Prices in USD · Version 1.1</p>
+  </div>
+  <div class="board" id="board" aria-label="Scoreboard of verdicts"></div>
  </div>
- <footer>By <a href="https://www.linkedin.com/in/tinatellis/">Tina Tellis</a>. Researched and built with AI assistance. Every tracker entry links to an official source. General information, not legal or financial advice.</footer>
-</main>
+</header>
+
+<section class="band rule" id="deals">
+ <div class="wrap">
+  <h2>What do you want to learn?</h2>
+  <div class="chips" id="chips" role="group" aria-label="Filter by learning goal"></div>
+  <p class="meta" style="margin:4px 0 0;max-width:80ch">How to read the strips: each dot is a sale earlier in 2026, placed by how much of the list price you'd pay. The big dot is today's Black Friday price. Pink dots sit below the dashed line: those sales were cheaper than Black Friday.</p>
+  <div id="groups"></div>
+ </div>
+</section>
+
+<section class="band rule" id="used">
+ <div class="wrap">
+  <h2>What I actually used</h2>
+  <p class="meta" style="margin-top:6px">My own picks this year and what they cost. Not sponsored.</p>
+  <div class="picks" id="picks"></div>
+ </div>
+</section>
+
+<section class="band rule" id="tools">
+ <div class="wrap">
+  <h2>AI tools: is there even a Black Friday deal?</h2>
+  <p class="meta" style="margin-top:6px">Tools people buy alongside courses, checked for a deal today. Earlier-2026 prices were not compared for these, so a sale here means a discount exists, not that it's the year's best.</p>
+  <div class="scroll"><table>
+   <thead><tr><th>Tool</th><th>Today</th><th>Verdict</th></tr></thead>
+   <tbody id="toolrows"></tbody>
+  </table></div>
+  <p class="meta">This page runs on free GitHub Pages hosting, so a simple site doesn't need a paid plan.</p>
+ </div>
+</section>
+
+<section class="band rule" id="method">
+ <div class="wrap">
+  <h2>How this was checked</h2>
+  <div class="method">
+   <div><h3>Comparison</h3><p>Each Black Friday 2026 offer is compared with the lowest price the same platform offered new subscribers earlier in 2026, for the same plan. Where only percentages are published, the percentages are compared.</p></div>
+   <div><h3>Sources</h3><p>Platform offer pages and terms where available, otherwise dated deal trackers that cite the platform. Every card links its sources. Single-source figures are marked "reported".</p></div>
+   <div><h3>Limits</h3><p>US prices; Canadian prices may differ. Offers change daily, so confirm at checkout. Most deals renew at full price. Not financial advice. No affiliate links.</p></div>
+   <div><h3>Corrections</h3><p id="corr">Seen a price that's changed? Send it with a link and I'll update the page.</p></div>
+  </div>
+ </div>
+</section>
+
+<footer class="band rule"><div class="wrap">Platform names are trademarks of their owners and are used only to identify the offers. Researched and built with AI assistance.</div></footer>
+
+<script>
+{
+const AUTHOR={name:"Tina Tellis",linkedin:"https://www.linkedin.com/in/tinatellis/"};
+const GOALS=[
+ {k:"use",label:"Use AI at work",desc:"No coding: prompting, AI assistants and Copilot-style tools.",free:[["Anthropic Academy: AI Fluency","https://anthropic.skilljar.com"],["Microsoft Learn: Copilot","https://learn.microsoft.com/training/"],["Elements of AI","https://www.elementsofai.com"]]},
+ {k:"data",label:"Data & machine learning",desc:"Python, SQL, statistics and how models learn.",free:[["Kaggle Learn","https://www.kaggle.com/learn"],["Google Skills: Intro to Generative AI","https://www.skills.google/paths/118"]]},
+ {k:"build",label:"Build with AI",desc:"Coding, automation and AI agents.",free:[["Hugging Face Learn","https://huggingface.co/learn"]]},
+ {k:"single",label:"One course at a time",desc:"A single course instead of a subscription.",free:[["Kaggle Learn","https://www.kaggle.com/learn"]]}
+];
+/* h: earlier-2026 sale points as [month (1-12, decimals ok), % of list price paid, label]; bf: % of list at Black Friday */
+const D=[
+ {id:"co",mono:"Co",hue:"#2b5ea8",n:"Coursera Plus",g:"use",plan:"Annual plan",v:"worse",bf:"$239",bfNote:"for year one · 40% off $399",best:"$199 in Jan and June",ends:"Nov 30",h:[[1.3,50,"Jan"],[4.6,60,"Apr"],[6.4,50,"Jun"]],bfp:60,tip:"Coursera hit $199 twice this year. If you can wait, its New Year sale has been the cheapest two years running.",src:[["Black Friday offer","https://www.coursera.org/courseraplus"],["June $199","https://www.coursera.org/courseraplus/special/cplus-annual-june-2026-us"],["New Year offer","https://www.coursera.org/courseraplus/special/new-year-2026-global"]]},
+ {id:"dc",mono:"DC",hue:"#1f7a5a",n:"DataCamp",g:"data",plan:"Premium, annual",v:"better",bf:"$132",bfNote:"for year one · 60% off $330",best:"$165 (50% off) in October",ends:"Nov 29",h:[[10.5,50,"Oct"]],bfp:40,tip:"$33 below its regular 50%-off sale, and deeper than last Black Friday's 55%.",src:[["Black Friday offer","https://www.datacamp.com/promo/biggest-annual-sale-26"],["Sale history","https://onlinecourseing.com/datacamp-black-friday/"]]},
+ {id:"ds",mono:"365",hue:"#c0392b",n:"365 Data Science",g:"data",plan:"Premium, annual",v:"better",bf:"77% off",bfNote:"about $8.25/mo, billed yearly (reported)",best:"65% off, its standing offer",ends:"About Nov 30",h:[[3,35,""],[6,35,""],[9,35,""]],bfp:23,tip:"Beats its everyday 65%-off offer. It also opened the whole platform free from Nov 5 to 20, so watch for that next year.",src:[["Standing 65% offer","https://365datascience.com/learn-data-and-ai"],["Black Friday 77% (tracker)","https://thepivotwave.com/blog/black-friday-online-course-deals/"],["Free access, Nov 5–20","https://www.kdnuggets.com/2026/10/365careers/free-ai-and-data-courses-with-365-data-science-100-unlimited-access-until-nov-20"]]},
+ {id:"br",mono:"Br",hue:"#d97a1e",n:"Brilliant",g:"data",plan:"Premium, annual",v:"better",bf:"30% off",bfNote:"about $14/mo, billed yearly",best:"No sale all year",ends:"Not stated",h:[],flat:100,bfp:70,tip:"Brilliant says it runs one sale a year, at Black Friday. If you want it, now is the time.",src:[["Brilliant on discounts","https://brilliant.org/help/pricing-and-plans/does-brilliant-offer-any-discounts/"],["Black Friday offer","https://sureprompts.com/blog/black-friday-ai-saas-deals-2026"]]},
+ {id:"ps",mono:"Ps",hue:"#9a3d8f",n:"Pluralsight",g:"build",plan:"Individual plans",v:"better",bf:"60% off",bfNote:"first billing period",best:"50% off, June to July",ends:"Dec 6",h:[[6.8,50,"Jun"]],bfp:40,tip:"Beats its summer sale and runs the longest of any offer here. The AI+ plan covers machine learning and building with AI.",src:[["Black Friday offer","https://www.pluralsight.com/individuals/pricing"],["June sale terms","https://onlinecourseing.com/pluralsight-pricing/"]]},
+ {id:"ca",mono:"Ca",hue:"#5a4fcf",n:"Codecademy",g:"build",plan:"Pro, annual",v:"better",bf:"About $96",bfNote:"for year one · 60% off, code BF2026 (reported)",best:"$119.94 (50% off), four flash sales",ends:"Nov 28",h:[[3.5,50,"Mar"],[4.9,50,"Apr"],[6.7,50,"Jun"],[11.2,50,"Nov"]],bfp:40,tip:"About $24 below the 50% flash sales it ran all year. The code comes from one deal tracker, so confirm at checkout.",src:[["Black Friday code (tracker)","https://thepivotwave.com/blog/black-friday-online-course-deals/"],["April sale","https://try.codecademy.com/apr26-promo3"],["June sale","https://try.codecademy.com/jun26-promo4"],["Price changes","https://pricingsaas.com/companies/codecademy/diffs/2026W47"]]},
+ {id:"uc",mono:"Uc",hue:"#2a7f9e",n:"Udacity",g:"build",plan:"Subscriptions",v:"worse",bf:"55% off",bfNote:"code BF55",best:"60% off in May (Memorial Day)",ends:"Not stated",h:[[4.3,50,"Apr"],[5.9,40,"May"],[8.8,50,"Aug"],[9.4,50,"Sep"],[9.8,52,""],[10.9,50,"Nov"]],bfp:45,tip:"Udacity runs 40% to 60% codes most months. 55% is fine, but it offered 60% in May.",src:[["Udacity offers, 2026","https://devopscube.com/udacity-coupon-code/"]]},
+ {id:"um",mono:"Um",hue:"#7a5a2b",n:"Udemy",g:"single",plan:"Single courses",v:"same",bf:"From $9.99",bfNote:"up to $11.99 by day and region",best:"$9.99 on Oct 26–28",ends:"Today, then Cyber Monday deals to Nov 30",h:[[10.9,8,"Oct"]],bfp:8,tip:"The '92% off' badge compares against a list price few people pay. Sales at $10 to $20 come every few weeks, so there's no rush.",src:[["October and Black Friday prices","https://www.aieatingtheworld.com/articles/ai-course-black-friday-deals-2026"],["Vendor check, Nov 27","https://sureprompts.com/blog/black-friday-ai-saas-deals-2026"],["Typical prices","https://edubracket.com/articles/udemy-black-friday-2026-course-prices"]]}
+];
+const PICKS=[
+ {mono:"G",hue:"#3c6fd1",n:"Google AI Professional Certificate",g:"Use AI at work",cost:"Coursera subscription (US$39/mo standard); free for eligible U.S. small businesses",d:"Seven short courses, about 8 hours, with 20+ hands-on activities in Gemini, NotebookLM and other Google tools. Includes 3 months of Google AI Pro.",u:"https://grow.google/ai-professional/"},
+ {mono:"T",hue:"#c0532b",n:"Agentic AI Academy (with Taki)",g:"Build with AI",cost:"Paid community, $97/month",d:"Courses on Claude and ChatGPT, prompt and automation libraries, and live coaching, focused on building AI systems for real work.",u:"https://www.skool.com/agenticaiacademy"},
+ {mono:"K",hue:"#1f8fb5",n:"Kaggle Learn",g:"Data & machine learning",cost:"Free, with certificates",d:"Short, hands-on courses in Python, SQL and machine learning that run in the browser.",u:"https://www.kaggle.com/learn"},
+ {mono:"A",hue:"#5b5f66",n:"Google Antigravity",g:"Build with AI",cost:"Free individual tier",d:"Google's agent-first coding tool. I used it to learn by building.",u:"https://antigravity.google/pricing"}
+];
+const SP="https://sureprompts.com/blog/black-friday-ai-saas-deals-2026";
+const TOOLS=[
+ {grp:"AI assistants"},
+ {n:"ChatGPT Plus, Claude Pro, Perplexity Pro",t:"No Black Friday pricing. Annual billing is the only standing saving (Claude Pro is about $17/mo yearly).",v:"No sale",c:"p-no",src:[["Vendor check","https://sureprompts.com/blog/black-friday-ai-saas-deals-2026"]]},
+ {n:"Google AI plans",t:"Up to 50% off select plans for new Google One users. Prices show after sign-in.",v:"Deal for new users",c:"p-sale",src:[["Vendor check",SP]]},
+ {n:"Microsoft 365 (with Copilot)",t:"30% off the first billing period: Personal $69.99 for year one.",v:"On sale",c:"p-sale",src:[["Vendor check",SP]]},
+ {grp:"Build"},
+ {n:"Google Antigravity",t:"$0 on the Individual tier, with weekly limits. More capacity with Google AI Pro at $19.99/mo.",v:"Free",c:"p-free",src:[["Pricing","https://antigravity.google/pricing"]]},
+ {n:"Cursor, Lovable, Replit, Bolt",t:"No Black Friday deal; standing annual-billing savings only. GitHub Copilot plan prices are unchanged.",v:"No sale",c:"p-no",src:[["Vendor check",SP]]},
+ {grp:"Write, meet and create"},
+ {n:"Grammarly Pro",t:"50% off the first term with the claim button. Starting a free trial forfeits it.",v:"On sale",c:"p-sale",src:[["Vendor check",SP]]},
+ {n:"Otter.ai Pro",t:"50% off annual: $4.17/mo (was $8.33).",v:"On sale",c:"p-sale",src:[["Vendor check",SP]]},
+ {n:"ElevenLabs",t:"55% off Creator and Pro annual. Creator $99 for year one. Ends Dec 1.",v:"On sale",c:"p-sale",src:[["Vendor check",SP]]},
+ {grp:"Organize"},
+ {n:"Obsidian",t:"App is free. Sync $4/mo and Publish $8/mo, billed yearly. Only students, faculty and non-profits get 40% off.",v:"No sale, as usual",c:"p-no",src:[["Pricing","https://obsidian.md/pricing"],["Discounts","https://obsidian.md/help/discounts"]]},
+ {n:"Notion",t:"Standard 'save up to 20%' on yearly billing only.",v:"No sale",c:"p-no",src:[["Vendor check",SP]]},
+ {grp:"Publish"},
+ {n:"Hostinger",t:"Premium $1.99/mo on a 48-month plan ($95.52 upfront), down from $2.49 on Oct 25 and $2.99 on Sep 28. Renews at $10.99/mo. The crossed-out price rose from $11.99 to $12.99 during the sale.",v:"Cheaper than October, watch the renewal",c:"p-watch",src:[["Black Friday page","https://www.hostinger.com/black-friday"],["Price history","https://criticnest.com/when-is-hostinger-black-friday-2026/"]]}
+];
+const V={better:"Better than earlier",same:"Same as earlier",worse:"Cheaper earlier in 2026"};
+const COL={better:"var(--good)",same:"var(--grey)",worse:"var(--pink)"};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const mono=d=>`<span class="mono" style="background:${d.hue}" aria-hidden="true">${esc(d.mono)}</span>`;
+let goal="all",hl=null;
+
+document.getElementById("by").innerHTML=`By <a href="${AUTHOR.linkedin}">${esc(AUTHOR.name)}</a>`;
+document.getElementById("byline").innerHTML=`By <a href="${AUTHOR.linkedin}">${esc(AUTHOR.name)}</a> · `+document.getElementById("byline").innerHTML;
+document.getElementById("corr").innerHTML=`Seen a price that's changed? <a href="${AUTHOR.linkedin}">Message me on LinkedIn</a> with a link and I'll update the page.`;
+
+document.getElementById("board").innerHTML=["better","same","worse"].map(v=>{const items=D.filter(d=>d.v===v);return `<div class="row"><div class="lab"><b style="${v==="worse"?"color:var(--pink)":""}">${items.length}</b><span>${V[v].toLowerCase()}</span></div><div class="tags">${items.map(d=>`<button type="button" class="tag ${v}" data-id="${d.id}">${esc(d.n)}</button>`).join("")}</div></div>`}).join("");
+
+const chips=document.getElementById("chips");
+chips.innerHTML=`<button class="chip" type="button" data-k="all" aria-pressed="true">All <small>${D.length}</small></button>`+GOALS.map(g=>`<button class="chip" type="button" data-k="${g.k}" aria-pressed="false">${esc(g.label)} <small>${D.filter(d=>d.g===g.k).length}</small></button>`).join("");
+chips.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;goal=b.dataset.k;for(const c of chips.children)c.setAttribute("aria-pressed",c===b);render()};
+
+function card(d){
+ return `<article class="card${hl===d.id?" hl":""}" id="c-${d.id}">
+ <div class="ctop"><div class="who">${mono(d)}<div><h3>${esc(d.n)}</h3><span class="sub">${esc(d.plan)}</span></div></div><span class="tag ${d.v}" style="cursor:default">${V[d.v]}</span></div>
+ <div class="price"><b>${esc(d.bf)}</b><span>${esc(d.bfNote)}</span></div>
+ <div class="strip" data-id="${d.id}" role="img" aria-label="2026 price history for ${esc(d.n)}"><svg></svg></div>
+ <dl class="facts"><dt>Black Friday</dt><dd>You pay ${d.bfp}% of the list price</dd><dt>Best earlier in 2026</dt><dd>${esc(d.best)}</dd><dt>Ends</dt><dd>${esc(d.ends)}</dd></dl>
+ <p class="tip">${esc(d.tip)}</p>
+ <div class="src">Sources: ${d.src.map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(" · ")}</div>
+ </article>`;
+}
+function render(){
+ const gs=goal==="all"?GOALS:GOALS.filter(g=>g.k===goal);
+ document.getElementById("groups").innerHTML=gs.map(g=>{const items=D.filter(d=>d.g===g.k).sort((a,b)=>({better:0,same:1,worse:2}[a.v])-({better:0,same:1,worse:2}[b.v]));if(!items.length)return"";return `<div class="group"><div class="ghead"><h3>${esc(g.label)}</h3><p>${esc(g.desc)} Free first: ${g.free.map(f=>`<a href="${esc(f[1])}">${esc(f[0])}</a>`).join(", ")}.</p></div><div class="cards">${items.map(card).join("")}</div></div>`}).join("");
+ drawAll();
+}
+function drawStrip(el){
+ const d=D.find(x=>x.id===el.dataset.id),svg=el.querySelector("svg");
+ const W=el.clientWidth,H=el.clientHeight,l=14,r=14,t=12,b=20;
+ const vals=[d.bfp,...d.h.map(x=>x[1]),...(d.flat?[d.flat]:[])];const lo=Math.max(0,Math.min(...vals)-12),hi=Math.max(...vals)+14;
+ const X=m=>l+(m-1)/11*(W-l-r),Y=p=>t+(hi-p)/(hi-lo||1)*(H-t-b);
+ let s="";
+ ["J","F","M","A","M","J","J","A","S","O","N","D"].forEach((m,i)=>{s+=`<text x="${X(i+1)}" y="${H-5}" text-anchor="middle">${W<360&&i%2?"":m}</text>`});
+ const by=Y(d.bfp);
+ s+=`<line x1="${l}" x2="${W-r}" y1="${by}" y2="${by}" stroke="${COL[d.v]}" stroke-width="1.5" stroke-dasharray="4 4" opacity=".7"/>`;
+ if(d.flat){s+=`<line x1="${X(1)}" x2="${X(11)}" y1="${Y(d.flat)}" y2="${Y(d.flat)}" stroke="var(--muted)" stroke-width="2"/><text x="${X(1)}" y="${Y(d.flat)-5}">list price all year</text>`}
+ for(const [m,p] of d.h){const cheaper=p<d.bfp-0.5;s+=`<circle cx="${X(m)}" cy="${Y(p)}" r="5" fill="${cheaper?"var(--pink)":"var(--muted)"}" opacity="${cheaper?1:.75}"/>`}
+ const bx=X(11.9);s+=`<circle cx="${bx}" cy="${by}" r="8" fill="${COL[d.v]}" stroke="var(--soft)" stroke-width="3"/>`;
+ 
+ svg.innerHTML=s;
+}
+const ro=new ResizeObserver(es=>{for(const e of es)drawStrip(e.target)});
+function drawAll(){for(const el of document.querySelectorAll(".strip")){drawStrip(el);ro.observe(el)}}
+
+document.getElementById("board").addEventListener("click",e=>{const t=e.target.closest(".tag");if(!t)return;goal="all";for(const c of chips.children)c.setAttribute("aria-pressed",c.dataset.k==="all");hl=t.dataset.id;render();document.getElementById("c-"+hl).scrollIntoView({block:"center",behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"})});
+
+document.getElementById("picks").innerHTML=PICKS.map(p=>`<div class="pick"><div class="who">${mono(p)}<a href="${esc(p.u)}">${esc(p.n)}</a></div><span class="src">${esc(p.g)}</span><span class="cost">${esc(p.cost)}</span><p>${esc(p.d)}</p></div>`).join("");
+document.getElementById("toolrows").innerHTML=TOOLS.map(t=>t.grp?`<tr class="tg"><td colspan="3">${esc(t.grp)}</td></tr>`:`<tr><td><b>${esc(t.n)}</b></td><td>${esc(t.t)}<br><span class="src">Source: ${t.src.map(x=>`<a href="${esc(x[1])}">${esc(x[0])}</a>`).join(" · ")}</span></td><td><span class="pill ${t.c}">${esc(t.v)}</span></td></tr>`).join("");
+render();
+}
+</script>
 </body>
 </html>
